@@ -112,6 +112,7 @@ def get_tool_pose(timeout_sec: float = 2.0):
         callback,
         10
     )
+    # TODO you will implement your own kinematics solution in kinematics.py
     kinematics_node = Kinematics()
 
     try:
@@ -163,6 +164,7 @@ def move_to_pose(x: float, y: float, z: float, roll: float, pitch: float, yaw: f
     
     try:
         # 1. Calculate Joint Angles via IK
+        # TODO you will implement your own kinematics solution in kinematics.py
         kinematics_node = Kinematics()
         target_pose = [x, y, z, roll, pitch, yaw]
         joint_angles = kinematics_node.get_ik(target_pose)
@@ -203,4 +205,23 @@ def move_to_pose(x: float, y: float, z: float, roll: float, pitch: float, yaw: f
     finally:
         node.destroy_node()
 
-TOOLS = [ros2_interface_show, get_tool_pose, move_robot_joints]
+@tool
+def get_yolo_boxes(yolo_detections_topic: str, search_for: list):
+    """
+    Gets the bounding boxes of detected objects from the detections topic.
+    The method searches for objects named in the search_for list of strings and returns their bounding boxes.
+    
+    Args:
+        yolo_detections_topic: The topic reporting the bounding boxes of the YOLO detections.
+        search_for: A list of strings, each representing an object class that YOLO should search for.
+    """
+
+    ## TODO ##
+    # This tool is meant to be an interface for ROSA to use YOLO from the previous exercise.
+    # Your task is to implement the tool.
+    # It should return a detection for each search_for key (or None for any that aren't found).
+    return "This method is not yet implemented."
+    ## ##
+    
+
+TOOLS = [ros2_interface_show, get_tool_pose, move_robot_joints, move_to_pose, get_yolo_boxes]

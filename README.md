@@ -14,7 +14,22 @@ Kako biste koristili agenta, trebate definirati API ključ u izvršnom okruženj
 
 Ključ će naknadno biti dostupan, a postaviti ga možete u .env datoteci. (pogledajte .env.example)
 
-Nakon postavljanja ključa, pokrenite standardne ros naredbe za pripremu paketa:
+Prekopirajte ovaj repozitorij u svoj radni prostor:
+
+```
+cd ~/ros2_ws/src
+git clone https://github.com/larics/prarob_interact.git
+```
+
+Instalirajte potrebne pakete koristeći pip:
+
+```
+pip3 install dotenv
+pip3 install langchain_openai
+pip3 install jpl-rosa
+```
+
+Nakon toga, pokrenite standardne ros naredbe za pripremu paketa:
 
 ```
 cd ~/ros2_ws
@@ -29,6 +44,6 @@ ros2 run prarob_interact text_interface
 
 Kada razvijete novu funkcionalnost sustava, omogućite agentu korištenje tog koda definirajući novi alat u *tools.py*.
 
-Među unarijed spremnim alatima možete naći alate koji pozivaju prazne metode za direktnu i inverznu kinematiku iz *kinematics.py*.
+Među unarijed spremnim alatima možete naći alate koji pozivaju prazne metode za direktnu i inverznu kinematiku iz *kinematics.py*, ako i neimplementirani alat za filtriranje yolo detekcije.
 
-Na vama je da implementirate metode direktne i inverzne kinematike sukladno parametrima vašeg robota.
+Na vama je da implementirate alat za filtriranje yolo detekcije kao i metode direktne i inverzne kinematike sukladno parametrima vašeg robota.
